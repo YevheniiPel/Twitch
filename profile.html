@@ -43,6 +43,11 @@ h1{font-size:clamp(38px,6vw,70px);line-height:.95;letter-spacing:-3px;margin:14p
 .my-card h3{margin:0 0 14px}.item{padding:11px 0;border-top:1px solid rgba(19,184,255,.12)}.item:first-of-type{border-top:0}.item-title{font-weight:800}.item-sub{color:#7f91a4;font-size:12px;margin-top:4px}.empty{color:#75879a;padding:8px 0}
 .notice{margin-top:18px;padding:13px 15px;border:1px solid rgba(255,138,24,.25);background:rgba(255,138,24,.06);color:#b9a38c;font-size:12px;line-height:1.55}
 @media(max-width:900px){.site-desktop-links,.site-twitch-desktop{display:none}.site-menu-btn{display:grid;place-items:center}.stats{grid-template-columns:1fr}.my-grid{grid-template-columns:1fr}.profile-card{grid-template-columns:80px 1fr}.avatar{width:76px;height:76px}.container{padding:36px 5% 70px}.site-mobile-overlay{display:block;position:fixed;inset:0;background:#0009;z-index:129;opacity:0;pointer-events:none;transition:.2s}.site-mobile-overlay.open{opacity:1;pointer-events:auto}.site-mobile-drawer{display:block;position:fixed;right:0;top:0;bottom:0;width:min(340px,88vw);z-index:130;background:#04101b;border-left:1px solid rgba(19,184,255,.3);padding:86px 22px 24px;transform:translateX(100%);transition:.25s}.site-mobile-drawer.open{transform:translateX(0)}.site-mobile-links{display:grid;gap:6px}.site-mobile-links a{padding:12px;color:#b8c7d7;text-decoration:none;font-weight:800}.site-mobile-links a.active{color:var(--cyan)}.site-mobile-auth{margin-top:24px;display:grid;gap:10px}.site-mobile-user{color:#dcecff;font-size:13px}}
+
+/* Winter Chat Cats v6.4 */
+#myCat{margin-top:30px;padding:24px;border:1px solid #263c50;border-radius:16px;background:linear-gradient(145deg,#12273c,#0b121d 65%);scroll-margin-top:100px}
+#myCat [hidden]{display:none!important}.cat-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}.cat-head h2{margin:0;font-size:29px}.cat-head p{margin:5px 0;color:#99afc6}.cat-identity{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:center;margin:20px 0}.cat-art{background:radial-gradient(ellipse,#254664,#0b1521);border:1px solid #334b60;border-radius:16px;display:grid;place-items:center;min-height:155px}.cat-art svg{width:100%;height:145px}.cat-name{font-size:24px;font-weight:900;overflow-wrap:anywhere}.cat-progress{height:10px;background:#26384b;border-radius:99px;overflow:hidden;margin:10px 0}.cat-progress div{height:100%;background:#58a8ff;width:0%;transition:width .3s}.cat-caption{color:#9badc2;font-size:13px}.cat-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cat-metric{padding:14px;background:#09131e;border:1px solid #293e52;border-radius:12px;min-width:0}.cat-metric b{font-size:23px;display:block;margin-top:8px;overflow-wrap:anywhere}.cat-metric small{color:#9badc2}.cat-achievements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cat-ach{border:1px solid #293e52;border-radius:12px;padding:12px;color:#9badc2;line-height:1.5}.cat-ach.unlocked{border-color:#b89a53;background:#262316;color:#f6dfad}.cat-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.cat-inventory{margin-top:22px;border-top:1px solid #293e52;padding-top:15px}.cat-swatch{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #8da3b7;vertical-align:middle;margin-right:6px}@media(max-width:600px){#myCat{padding:15px}.cat-identity{grid-template-columns:1fr;gap:12px}.cat-art{min-height:120px}.cat-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-achievements{grid-template-columns:1fr}.cat-metric b{font-size:19px}}
+
 </style>
 
 <style>
@@ -66,7 +71,7 @@ h1{font-size:clamp(38px,6vw,70px);line-height:.95;letter-spacing:-3px;margin:14p
     <a href="index.html#content">Контент</a>
     <a href="index.html#music">Музика</a>
     <a href="index.html#schedule">Розклад</a>
-    <a href="calendar.html">Календар</a>
+    <a href="calendar.html">Календар</a><a href="cats.html">🐈 Котячий світ</a>
     <a href="index.html#socials">Соцмережі</a>
   </nav>
   <div class="site-nav-actions">
@@ -84,7 +89,7 @@ h1{font-size:clamp(38px,6vw,70px);line-height:.95;letter-spacing:-3px;margin:14p
 <aside class="site-mobile-drawer" id="siteMobileDrawer">
   <nav class="site-mobile-links">
     <a href="index.html">Головна</a><a href="index.html#about">Про мене</a><a href="index.html#content">Контент</a>
-    <a href="index.html#music">Музика</a><a href="index.html#schedule">Розклад</a><a href="calendar.html">Календар</a><a href="index.html#socials">Соцмережі</a>
+    <a href="index.html#music">Музика</a><a href="index.html#schedule">Розклад</a><a href="calendar.html">Календар</a><a href="cats.html">🐈 Котячий світ</a><a href="index.html#socials">Соцмережі</a>
   </nav>
   <div class="site-mobile-auth">
     <div id="siteMobileUser" class="site-mobile-user" hidden></div>
@@ -122,6 +127,19 @@ h1{font-size:clamp(38px,6vw,70px);line-height:.95;letter-spacing:-3px;margin:14p
 
     <div id="pointsNotice" class="notice">Баланс Рижиків читається з бази сайту. Якщо для Twitch-користувача ще немає запису балансу, показується 0.</div>
 
+
+    <section id="myCat" aria-labelledby="myCatHeading">
+      <div class="cat-head"><div><div class="eyebrow">WINTER CHAT CATS · v6.4</div><h2 id="myCatHeading">🐈 Мій котик</h2><p>Твій персонаж, досвід і досягнення.</p></div><a class="btn outline" href="cats.html">🏆 Рейтинг</a></div>
+      <p id="catStatus" class="cat-caption" role="status" aria-live="polite">Завантаження…</p>
+      <div id="catDetails" hidden>
+        <div class="cat-identity"><div class="cat-art" id="catArt" role="img" aria-label="Ілюстрація твого котика"></div><div><div id="catName" class="cat-name"></div><p id="catTitle"></p><div class="cat-progress" role="progressbar" aria-label="Прогрес до наступного рівня" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="catBar"></div></div><div id="catProgress" class="cat-caption"></div></div></div>
+        <div id="catMetrics" class="cat-metrics"></div>
+        <h3>Досягнення</h3><div id="catAchievements" class="cat-achievements"></div>
+        <div class="cat-inventory"><h3>Мій інвентар</h3><div id="catColors" class="cat-caption"></div><p class="cat-caption">Базові шапка та шарф. Магазин, придбання і зміна аксесуарів з’являться у v7.0.</p></div>
+      </div>
+      <div class="cat-actions"><button class="btn outline" type="button" id="catRefresh">↻ Оновити</button><a class="btn blue" href="https://www.twitch.tv/yevheniipel" target="_blank" rel="noopener noreferrer">До Twitch-чату</a></div>
+    </section>
+
     <h2 class="section-title">Моя активність</h2>
     <section class="my-grid">
       <article class="my-card"><h3>🎬 Мої фільми</h3><div id="myMovies"><div class="empty">Завантаження…</div></div></article>
@@ -152,7 +170,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
 
 function beginLogin(){ location.href=`${WORKER_URL}/login/twitch?return=${encodeURIComponent("profile.html")}`; }
-function logout(){ localStorage.removeItem(SITE_SESSION_KEY); siteUser=null; renderAuth(); renderStats(); }
+function logout(){ localStorage.removeItem(SITE_SESSION_KEY); siteUser=null; ++catRequest; catController?.abort(); $("catDetails").hidden=true; renderAuth(); renderStats(); }
 
 async function initAuth(){
   const hash=new URLSearchParams(location.hash.slice(1));
@@ -167,7 +185,7 @@ async function initAuth(){
     siteUser=data.user||null;
   }catch(e){ localStorage.removeItem(SITE_SESSION_KEY); siteUser=null; }
   renderAuth(); renderStats();
-  if(siteUser) watchPoints();
+  if(siteUser){ watchPoints(); loadMyCat(); }
 }
 
 function renderAuth(){
@@ -199,6 +217,36 @@ function renderStats(){
   $("myMovies").innerHTML=allMovies.length?allMovies.slice(0,8).map(x=>`<div class="item"><div class="item-title">${esc(x.tmdbTitle||x.title||"Без назви")}</div><div class="item-sub">${esc(x._where)}${x.year?` · ${esc(x.year)}`:""}</div></div>`).join(""):'<div class="empty">Ти ще не замовляв фільми.</div>';
   $("myMusic").innerHTML=mus.length?mus.slice(0,8).map(x=>`<div class="item"><div class="item-title">${esc(x.title||"YouTube трек")}</div><div class="item-sub">${esc(x.artist||"")}</div></div>`).join(""):'<div class="empty">Ти ще не замовляв музику.</div>';
 }
+
+const catApi="https://winter-cats-api.shinewar06.workers.dev/v1/me";
+const catNumber=v=>Math.max(0,Number.isFinite(Number(v))?Number(v):0);
+const catFmt=v=>catNumber(v).toLocaleString("uk-UA");
+let catRequest=0,catController=null;
+function catHash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0;}
+function catLook(id){
+ const coats=[["#8f7056","#5e4633","#d9c1a2"],["#8d939d","#5b616d","#e5e8ef"],["#cf8d55","#96582c","#f4d0aa"],["#e5d6bf","#b59a76","#fff4e4"],["#5e5a5c","#343236","#ece6e0"],["#c7b09a","#806754","#f8eadb"],["#f2efe8","#a29381","#ffffff"]];
+ const scarves=["#e44959","#2c9c91","#4e83e3","#e4b54d","#a46bd8","#e777ad","#4baf69"],hats=["#d93a3a","#e14f23","#d14aa7","#4e83e3","#5fbc5a"];
+ const h=catHash("u_"+id),[fur,dark,light]=coats[h%7],scarf=scarves[(h>>>11)%7],hat=hats[(h>>>13)%5];
+ const art=$("catArt");
+ art.innerHTML='<svg viewBox="0 0 180 145" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><ellipse cx="87" cy="126" rx="57" ry="6" fill="#000" opacity=".25"/><g stroke="#382e2a" stroke-width="2.3" stroke-linejoin="round"><circle cx="35" cy="79" r="11" fill="'+fur+'"/><path d="M48 89 L44 121 Q50 129 60 124 L69 99 M99 91 L96 122 Q103 129 113 124 L119 95" fill="'+dark+'"/><path d="M41 80 Q42 56 80 58 Q117 55 127 78 Q136 103 104 106 L63 107 Q38 103 41 80Z" fill="'+fur+'"/><path d="M47 92 L45 123 Q53 130 65 125 L75 99 M104 91 L104 123 Q113 130 126 124 L126 92" fill="'+fur+'"/><path d="M101 59 L104 35 L119 47 L137 46 L147 33 L151 61 Q163 89 138 97 Q107 104 97 81Z" fill="'+fur+'"/><path d="M108 48 L108 40 L117 50 M140 50 L146 40 L147 52" fill="#edb6c0" stroke="none"/><path d="M121 77 Q137 71 149 80 Q153 91 137 94 Q122 94 121 77" fill="'+light+'" stroke="none"/><ellipse cx="138" cy="67" rx="5" ry="7" fill="#304831"/><circle cx="139" cy="65" r="1.7" fill="white" stroke="none"/><circle cx="151" cy="79" r="3" fill="#eaa3ad" stroke="none"/><path d="M150 82 Q148 88 143 86 M147 83 L135 82 M147 86 L135 88" fill="none" stroke-width="1.1"/><path d="M105 84 Q121 95 139 90 L139 100 Q122 109 104 99 L100 117 L87 113 L96 91Z" fill="'+scarf+'"/><path d="M99 48 Q105 17 129 20 Q145 22 146 42Z" fill="'+hat+'"/><path d="M96 46 Q120 37 148 42 L150 51 Q122 51 98 55Z" fill="#fff8f4"/><circle cx="101" cy="22" r="8" fill="#fff8f4"/></g>'+(h%7===6?'':'<g stroke="'+dark+'" stroke-width="3" stroke-linecap="round" fill="none"><path d="M58 65 Q64 77 60 85 M74 61 Q81 73 76 84 M91 61 Q97 72 92 80 M121 53 L126 60"/></g>')+'</svg>';
+ $("catColors").replaceChildren();[["Шерсть",fur],["Шапка",hat],["Шарф",scarf]].forEach(([name,color])=>{const el=document.createElement("span"),dot=document.createElement("i");dot.className="cat-swatch";dot.style.background=color;el.style.marginRight="14px";el.append(dot,document.createTextNode(name));$("catColors").append(el);});
+}
+function catRender(data,id){
+ const p=data.profile; if(!p){$("catDetails").hidden=true;$("catStatus").textContent="Твій котик ще не має збереженого профілю. Напиши в чаті під час роботи віджета, а потім онови сторінку.";return;}
+ const xp=catNumber(p.xp),lv=Math.max(1,Math.floor((1+Math.sqrt(1+4*xp/50))/2)),progress=xp-50*(lv-1)*lv,need=lv*100,pct=Math.min(100,Math.max(0,progress/need*100));
+ const title=lv>=100?"Котяча легенда":lv>=50?"Король котиків":lv>=30?"Котячий лицар":lv>=20?"Сніжний мисливець":lv>=10?"Котик-бешкетник":lv>=5?"Пухнастик":"Новонароджений котик";
+ $("catName").textContent=siteUser.displayName||p.name||siteUser.login||"Мій котик";$("catTitle").textContent="Рівень "+lv+" · "+title;$("catBar").style.width=pct+"%";$("catBar").parentElement.setAttribute("aria-valuenow",String(Math.round(pct)));$("catProgress").textContent=catFmt(progress)+" / "+catFmt(need)+" XP · до наступного рівня "+catFmt(need-progress)+" XP";
+ catLook(id);
+ const metrics=[["Усього XP",catFmt(xp)],["XP за тиждень",catFmt(p.weekXp)],["Місце в рейтингу",data.rank?"#"+data.rank:data.rankKnown?"Поза топ-100":"—"],["Перемоги в дуелях",catFmt(p.wins)],["Поразки",catFmt(p.losses)],["Дуелі",catFmt(p.duels)],["Влучання сніжкою",catFmt(p.hits)],["Участь у подіях",catFmt(p.events)],["Перемоги в подіях",catFmt(p.eventWins)],["Повідомлення",catFmt(p.messages)]];
+ $("catMetrics").replaceChildren();for(const [label,value] of metrics){const e=document.createElement("div"),small=document.createElement("small"),b=document.createElement("b");e.className="cat-metric";small.textContent=label;b.textContent=value;e.append(small,b);$("catMetrics").append(e);}
+ const achievements=[["🐾 Перший крок","Перше повідомлення",p.messages>=1],["❄️ Сніговий влучник","10 влучань",p.hits>=10],["⚔️ Перший чемпіон","1 перемога в дуелі",p.wins>=1],["🏆 Чемпіон арени","10 перемог у дуелях",p.wins>=10],["🎉 Учасник свята","5 глобальних подій",p.events>=5],["🎁 Зірка подій","1 перемога в події",p.eventWins>=1],["🧣 Пухнастик","Рівень 5",lv>=5],["👑 Котик-бешкетник","Рівень 10",lv>=10]];
+ $("catAchievements").replaceChildren();for(const [name,desc,unlocked] of achievements){const e=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("div");e.className="cat-ach"+(unlocked?" unlocked":"");strong.textContent=(unlocked?"✓ ":"🔒 ")+name;small.textContent=desc;e.append(strong,small);$("catAchievements").append(e);}
+ $("catDetails").hidden=false;$("catStatus").textContent="Оновлено о "+new Date().toLocaleTimeString("uk-UA",{timeZone:"Europe/Kyiv"})+" за Києвом";
+}
+async function loadMyCat(){const id=String(siteUser?.id||""),token=localStorage.getItem(SITE_SESSION_KEY);const seq=++catRequest;catController?.abort();if(!id||!token){$("catDetails").hidden=true;return;}catController=new AbortController();const activeController=catController;const timeout=setTimeout(()=>activeController.abort(),15000);$("catStatus").textContent="Оновлюємо дані котика…";try{const r=await fetch(catApi,{headers:{Authorization:"Bearer "+token},signal:activeController.signal,cache:"no-store"});if(seq!==catRequest||String(siteUser?.id||"")!==id)return;if(r.status===401){$("catDetails").hidden=true;$("catStatus").textContent="Сесія Twitch недійсна. Вийди та увійди знову.";return;}if(r.status===404){$("catDetails").hidden=true;$("catStatus").textContent="Потрібне оновлення API Winter Chat Cats до v6.4.";return;}if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(seq!==catRequest||String(siteUser?.id||"")!==id)return;catRender(d,id);}catch(e){if(seq===catRequest){$("catStatus").textContent="Не вдалося завантажити дані. Спробуй оновити.";}}finally{clearTimeout(timeout);}}
+$("catRefresh").onclick=loadMyCat;
+setInterval(()=>{if(siteUser&&!document.hidden)loadMyCat();},60000);
+
 function watchPoints(){
   if(!siteUser?.id)return;
   onValue(ref(db,`users/${siteUser.id}/points`),snap=>{$("pointsValue").textContent=Number(snap.val()||0).toLocaleString("uk-UA")});
